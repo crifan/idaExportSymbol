@@ -298,9 +298,11 @@ eliteLogPerNum = max(int(totalFunctionsCount / 100), 1)
 print("eliteLogPerNum=%s" % eliteLogPerNum)
 
 curNum = 0
+base = idaapi.get_imagebase()
 for curFunc in functionAddrList:
   curNum += 1
   curFuncAddrStr = "0x%X" % curFunc
+  curFuncRelVirtAddrStr = "0x%X" % (curFunc - base)
   curFuncName = idc.get_func_name(curFunc)
 
   if enableDemangleName:
@@ -333,6 +335,7 @@ for curFunc in functionAddrList:
     curSymbolDict = {
       "name": curFuncName,
       "address": curFuncAddrStr,
+      "rva": curFuncRelVirtAddrStr,
       "size": curFuncSizeStr,
     }
     functionsSymbolDictList.append(curSymbolDict)
